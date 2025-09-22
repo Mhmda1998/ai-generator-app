@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>مولد الذكاء الاصطناعي - هووووكه YEMEN</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white flex flex-col items-center p-6">
+<h1 class="text-2xl font-bold mb-4">🚀 مولد الذكاء الاصطناعي</h1>
+<p class="mb-2 text-sm text-gray-400">تم التطوير بواسطة: <b>هووووكه YEMEN</b> 📧 734402368n@hmail.com</p>
+<div class="w-full max-w-lg bg-gray-800 rounded p-4">
+<h2 class="text-lg font-semibold mb-2">💬 محادثة</h2>
+<textarea id="chatInput" class="w-full p-2 text-black rounded" rows="2" placeholder="اكتب رسالتك..."></textarea>
+<button onclick="sendChat()" class="mt-2 w-full bg-blue-600 hover:bg-blue-700 py-2 rounded">إرسال</button>
+<div id="chatOutput" class="mt-3 p-2 bg-gray-700 rounded h-32 overflow-y-auto"></div>
+</div>
+<script>
+const API_BASE = "http://127.0.0.1:8000";
+async function sendChat(){
+    const msg = document.getElementById("chatInput").value;
+    const res = await fetch(`${API_BASE}/chat/`, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({message:msg})});
+    const data = await res.json();
+    document.getElementById("chatOutput").innerHTML += `<p>👤 ${msg}</p><p>🤖 ${data.reply}</p>`;
+}
+</script>
+</body>
+</html>
